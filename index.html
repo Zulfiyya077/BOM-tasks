@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript BOM Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-container">
+        <h1 class="main-title">JavaScript BOM Tasks</h1>
+        
+        <div class="info-box">
+            BOM və DOM tapşırıqları - addEventListener metodundan istifadə
+        </div>
+        
+        <div class="exercises-grid">
+            <!-- 1. Battery -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">1. Get Battery Level</h3>
+                <p class="exercise-description">navigator.getBattery() istifadə edərək cihazın batareya səviyyəsini göstər</p>
+                <button id="battery-button" class="trigger-button">Batareya Yoxla</button>
+                <div id="battery-result" class="exercise-result"></div>
+                <div class="javascript-code">navigator.getBattery().then(battery => console.log(battery.level))</div>
+                <div class="event-listener-code">addEventListener('click', getBattery)</div>
+            </div>
+
+            <!-- 2. Location -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">2. Get Current Location</h3>
+                <p class="exercise-description">navigator.geolocation.getCurrentPosition() ilə latitude və longitude əldə et</p>
+                <button id="location-button" class="trigger-button">Məkanı Al</button>
+                <div id="location-result" class="exercise-result"></div>
+                <div class="javascript-code">navigator.geolocation.getCurrentPosition(pos => console.log(pos.coords))</div>
+                <div class="event-listener-code">addEventListener('click', getUserLocation)</div>
+            </div>
+
+            <!-- 3. Redirect -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">3. Redirect to Another Page</h3>
+                <p class="exercise-description">window.location.href istifadə edərək Google homepage-ə yönləndir</p>
+                <button id="redirect-button" class="trigger-button">Google-a Get</button>
+                <div id="redirect-warning" class="exercise-result warning-message show">Google-a aparacaq</div>
+                <div class="javascript-code">window.location.href = 'https://google.com'</div>
+                <div class="event-listener-code">addEventListener('click', goToGoogle)</div>
+            </div>
+
+            <!-- 4. Link href -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">4. Change href Attribute</h3>
+                <p class="exercise-description">Google-a gedən link-in href atributunu Bing-ə dəyişdir</p>
+                <a id="website-link" href="https://www.google.com" target="_blank" class="sample-link">Google-a Get</a>
+                <button id="link-change-button" class="trigger-button">Bing-ə Dəyiş</button>
+                <div id="link-change-result" class="exercise-result"></div>
+                <div class="javascript-code">element.href = 'https://bing.com'</div>
+                <div class="event-listener-code">addEventListener('click', switchToBing)</div>
+            </div>
+
+            <!-- 5. Input placeholder -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">5. Change Placeholder Attribute</h3>
+                <p class="exercise-description">"Enter your name" placeholder-ini "Enter your email"-ə dəyişdir</p>
+                <input id="name-input-field" type="text" placeholder="Enter your name" class="sample-input">
+                <button id="placeholder-change-button" class="trigger-button">Email-ə Dəyiş</button>
+                <div id="placeholder-change-result" class="exercise-result"></div>
+                <div class="javascript-code">element.placeholder = 'Enter your email'</div>
+                <div class="event-listener-code">addEventListener('click', changeInputHint)</div>
+            </div>
+
+            <!-- 6. Image src -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">6. Change src Attribute</h3>
+                <p class="exercise-description">Şəklin src atributunu yeni şəkil faylı ilə dəyişdir</p>
+                <img id="demo-picture" src="https://tse4.mm.bing.net/th/id/OIP.uHF57t9MKQoADWBPTG0dRQHaE7?pid=Api&P=0&h=220" alt="Original Image" class="sample-image">
+                <button id="image-change-button" class="trigger-button">Şəkli Dəyiş</button>
+                <div id="image-change-result" class="exercise-result"></div>
+                <div class="javascript-code">element.src = 'newImage.jpg'</div>
+                <div class="event-listener-code">addEventListener('click', changePicture)</div>
+            </div>
+
+            <!-- 7. Paragraph styles -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">7. Change Multiple Paragraph Styles</h3>
+                <p class="exercise-description">Paraqrafın text color, font size, background color və border-ni dəyişdir</p>
+                <div id="text-paragraph-element" class="sample-paragraph">This is a styled paragraph.</div>
+                <button id="text-style-button" class="trigger-button">Stilləri Tətbiq Et</button>
+                <div id="text-style-result" class="exercise-result"></div>
+                <div class="javascript-code">element.style.color = 'red'; element.style.fontSize = '18px'</div>
+                <div class="event-listener-code">addEventListener('click', styleText)</div>
+            </div>
+
+            <!-- 8. Div box styles -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">8. Change Multiple Div Styles</h3>
+                <p class="exercise-description">Div box-un width, height, background color, border radius və shadow dəyişdir</p>
+                <div id="style-box-element" class="sample-box">Style me!</div>
+                <button id="box-style-button" class="trigger-button">Qutunu Stilləşdir</button>
+                <div id="box-style-result" class="exercise-result"></div>
+                <div class="javascript-code">element.style.width = '150px'; element.style.backgroundColor = 'red'</div>
+                <div class="event-listener-code">addEventListener('click', decorateBox)</div>
+            </div>
+
+            <!-- 9. Image attributes -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">9. Set src and alt Attributes</h3>
+                <p class="exercise-description">Boş şəkil elementinə src və alt atributları təyin et</p>
+                <img id="empty-image-element" class="sample-image" style="border: 2px dashed #ccc; background: #f5f5f5;">
+                <button id="attributes-set-button" class="trigger-button">Atributları Təyin Et</button>
+                <div id="attributes-set-result" class="exercise-result"></div>
+                <div class="javascript-code">element.setAttribute('src', 'image.jpg'); element.setAttribute('alt', 'Description')</div>
+                <div class="event-listener-code">addEventListener('click', setImageAttributes)</div>
+            </div>
+
+            <!-- 10. Link attributes -->
+            <div class="exercise-card">
+                <h3 class="exercise-title">10. Set href and target Attributes</h3>
+                <p class="exercise-description">Boş link elementinə href və target="_blank" atributları əlavə et</p>
+                <a id="empty-link-element" class="sample-link" style="color: #999; cursor: default;">Link yoxdur</a>
+                <button id="link-attributes-button" class="trigger-button">Link Atributları Təyin Et</button>
+                <div id="link-attributes-result" class="exercise-result"></div>
+                <div class="javascript-code">element.setAttribute('href', 'https://google.com'); element.setAttribute('target', '_blank')</div>
+                <div class="event-listener-code">addEventListener('click', setLinkAttributes)</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
